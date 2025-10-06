@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foro: Colaboración en beneficio de los servicios</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* --- Importación de Tipografías UNRC (Noto Sans) --- */
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap');
+
+        /* --- Definición de la tipografía Patria (simulada) --- */
+        @font-face {
+            font-family: 'Patria';
+            src: local('Georgia'), local('Times New Roman'), serif;
+            font-weight: 700;
+        }
+
+        /* --- Variables de Color de la Identidad UNRC --- */
+        :root {
+            --color-guinda: #9F2241; /* Rojo */
+            --color-dorado: #BC955C; /* Amarillo */
+            --color-verde-oscuro: #235B4E; /* Verde */
+            --color-texto-principal: #333333; /* Negro Suave */
+            --color-texto-secundario: #98989A; /* Gris */
+            --color-fondo: #FFFFFF; /* Blanco */
+            --color-fondo-suave: #F9F7F5;
+        }
+
+        /* --- Estilos Generales --- */
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            font-family: 'Noto Sans', sans-serif;
+            background-color: var(--color-fondo-suave);
+            color: var(--color-texto-principal);
+            line-height: 1.8;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Patria', 'Georgia', serif;
+            color: var(--color-guinda);
+            font-weight: 700;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 50px;
+        }
+
+        /* --- Encabezado Académico --- */
+        .academic-header {
+            background-color: var(--color-guinda);
+            color: var(--color-fondo);
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .academic-header h1 {
+            font-size: 1.8rem;
+            margin: 0 0 20px 0;
+            color: var(--color-fondo);
+            border-bottom: 1px solid var(--color-dorado);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        .academic-details p {
+            margin: 6px 0;
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        .academic-details p strong {
+            color: var(--color-dorado);
+            font-weight: normal;
+        }
+        
+        /* --- Estilo de Tarjeta de Contenido --- */
+        .card {
+            background-color: var(--color-fondo);
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+            margin-bottom: 40px;
+        }
+        .card-body {
+            padding: 30px 40px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        .report-section h3 {
+            font-size: 1.8rem;
+            color: var(--color-verde-oscuro);
+            border-bottom: 2px solid var(--color-dorado);
+            padding-bottom: 10px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        .report-section h3:first-child {
+            margin-top: 0;
+        }
+        .report-section h3 svg {
+            margin-right: 15px;
+        }
+        .report-section h4 {
+            color: var(--color-verde-oscuro);
+            font-size: 1.3rem;
+            margin-top: 25px;
+        }
+
+        /* --- Estilos para Introducción --- */
+        .intro-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        .intro-card {
+            padding: 25px;
+            border-radius: 8px;
+            color: var(--color-fondo);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .intro-card:hover {
+            transform: translateY(-5px);
+        }
+        .intro-card h4 {
+            color: var(--color-fondo);
+            font-size: 1.5rem;
+            margin-top: 0;
+            border-bottom: 1px solid rgba(255,255,255,0.5);
+            padding-bottom: 10px;
+        }
+        .intro-card p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        .card-guinda { background-color: var(--color-guinda); }
+        .card-verde { background-color: var(--color-verde-oscuro); }
+        .card-dorado { background-color: var(--color-dorado); }
+
+        .actor-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        .actor-card {
+            border: 1px solid #eee;
+            border-left: 5px solid;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .actor-card.amadeus { border-left-color: var(--color-guinda); }
+        .actor-card.redhat { border-left-color: var(--color-verde-oscuro); }
+        .actor-card h4 { margin-top: 0; font-size: 1.5rem; }
+        .actor-card p { font-size: 1rem; margin-bottom: 0; }
+
+        /* --- Estilos para Elementos Visuales --- */
+        .visual-element {
+            background-color: var(--color-fondo-suave);
+            border-left: 4px solid var(--color-dorado);
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .visual-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            align-items: flex-start;
+        }
+        .diagram-block {
+            text-align: center;
+        }
+        .diagram-block h4 {
+            margin-top:0;
+            font-size: 1.2rem;
+            color: var(--color-texto-principal);
+            margin-bottom: 15px;
+        }
+        .monolith-diagram {
+            background-color: var(--color-guinda);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 4px dashed rgba(255,255,255,0.3);
+        }
+        .monolith-diagram p { font-size: 1.1rem; margin: 0; color:white; }
+        .monolith-diagram .subtitle { font-size: 0.8rem; opacity: 0.8; }
+        .microservices-diagram {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .microservice-block {
+            background-color: var(--color-verde-oscuro);
+            color: white;
+            padding: 15px 10px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .microservice-block svg { width: 18px; height: 18px; }
+        .explanation {
+            font-size: 0.95rem;
+            color: var(--color-texto-secundario);
+            margin-top: 15px;
+            line-height: 1.5;
+        }
+        .flowchart {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+        }
+        .flow-step {
+            background: var(--color-guinda);
+            color: var(--color-fondo);
+            padding: 10px 20px;
+            border-radius: 50px;
+            margin: 5px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .flow-arrow {
+            font-size: 2rem;
+            color: var(--color-dorado);
+            margin: 0 10px;
+        }
+        .chart-container {
+            max-width: 300px;
+            margin: 20px auto;
+        }
+        .conclusion-visual {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            text-align: center;
+            margin-top: 30px;
+        }
+        .benefit-card {
+            background-color: var(--color-fondo-suave);
+            padding: 15px;
+            border-radius: 8px;
+            border-bottom: 4px solid var(--color-dorado);
+            width: 200px;
+        }
+        .benefit-card p { font-size: 1rem; margin:0; }
+        .operator { font-size: 2.5rem; color: var(--color-guinda); }
+
+
+        /* --- Referencias --- */
+        .references-list {
+            list-style: none;
+            padding: 0;
+        }
+        .references-list li {
+            margin-bottom: 18px;
+            padding-left: 1.5em;
+            text-indent: -1.5em;
+        }
+        .references-list a {
+            color: var(--color-verde-oscuro);
+            text-decoration: none;
+            word-break: break-all;
+        }
+        .references-list a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--color-guinda);
+            color: var(--color-fondo);
+            text-align: center;
+            padding: 40px 20px;
+        }
+        footer p { margin: 0; }
+    </style>
+</head>
+<body>
+
+    <header class="academic-header">
+        <div class="container" style="padding: 0;">
+            <h1>Universidad Nacional Rosario Castellanos</h1>
+            <div class="academic-details">
+                <p><strong>Nombre:</strong> Juan Guillermo Martínez Flores</p>
+                <p><strong>Materia:</strong> ADAPTACIÓN DE SISTEMAS DE DISTRIBUCIÓN ABIERTA</p>
+                <p><strong>Docente:</strong> Francisco Jacob Avila Camacho</p>
+                <p><strong>Actividad:</strong> Unidad 3 Foro de Reforzamiento</p>
+                <p><strong>Fecha de elaboración:</strong> 5 de octubre de 2025</p>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="container">
+            <h2 class="section-title">Foro de reforzamiento. Colaboración en beneficio de los servicios</h2>
+
+            <div class="card">
+                <div class="card-body">
+                    <div class="report-section">
+                        <h3>Introducción</h3>
+                        <p>El propósito de este informe es comprender los beneficios que adquiere una empresa al vincularse con una compañía experta en Open Source. Analizando el caso de Amadeus y Red Hat, se busca entender cómo esta colaboración en equipo impacta positivamente tanto en el servicio final ofrecido a los clientes como en las propias utilidades financieras. Para ello, el análisis se desglosa en tres áreas fundamentales:</p>
+                        <div class="intro-cards">
+                            <div class="intro-card card-guinda">
+                                <h4>1) Innovación y Alianzas</h4>
+                                <p>Exploramos cómo la colaboración entre gigantes tecnológicos impulsa la innovación y la agilidad en el sector.</p>
+                            </div>
+                            <div class="intro-card card-verde">
+                                <h4>2) Políticas y Legalidad</h4>
+                                <p>Analizamos las implicaciones legales, licencias y el modelo de negocio detrás del soporte Open Source.</p>
+                            </div>
+                            <div class="intro-card card-dorado">
+                                <h4>3) Comercialización y Venta</h4>
+                                <p>Detallamos cómo el Open Source optimiza la venta de servicios turísticos y la relación con el cliente.</p>
+                            </div>
+                        </div>
+                        <div style="margin-top: 40px;">
+                            <h4>Actores Clave y la Necesidad de Colaboración</h4>
+                            <div class="actor-cards">
+                                <div class="actor-card amadeus">
+                                    <h4>Amadeus</h4>
+                                    <p>Gigante tecnológico del sector de viajes, con un dominio histórico del mercado pero con una infraestructura tradicional que limitaba su capacidad para innovar rápidamente.</p>
+                                </div>
+                                <div class="actor-card redhat">
+                                    <h4>Red Hat</h4>
+                                    <p>Líder mundial en soluciones Open Source empresariales, experto en adaptar, asegurar y dar soporte a tecnologías de código abierto para entornos corporativos críticos.</p>
+                                </div>
+                            </div>
+                            <p style="margin-top: 20px;">La colaboración era esencial: Amadeus necesitaba la <strong>agilidad y flexibilidad</strong> del Open Source para modernizarse, pero no podía arriesgar la <strong>estabilidad y seguridad</strong> que sus clientes globales demandan. Red Hat ofrecía exactamente eso: la innovación del código abierto con la fiabilidad y el soporte de una solución empresarial, creando la "excelente mancuerna" que da título a esta unidad.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <div class="report-section">
+                        <h3>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 16 16"><path d="M8 5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm7 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/><path d="M1.713 7.854a.5.5 0 0 0-.012.001l.012-.001zm12.574 0a.5.5 0 0 1 .012.001l-.012-.001zM11.695 11.022a3.49 3.49 0 0 1-3.695.53l-.012-.001a3.49 3.49 0 0 1-3.695-.53l.001.001a1.5 1.5 0 1 0-2.486 1.763l-.001-.001a4.49 4.49 0 0 0 5.093 1.259l.012.001a4.49 4.49 0 0 0 5.093-1.259l-.001-.001a1.5 1.5 0 1 0-2.486-1.763l.001.001z"/></svg>
+                            a) Colaboración de Amadeus con Red Hat
+                        </h3>
+                        <p>La alianza entre Amadeus y Red Hat representa un movimiento estratégico fundamental en la industria del turismo. No se trata solo de una actualización tecnológica, sino de un cambio de filosofía operativa que prioriza la agilidad y la innovación continua, abandonando las arquitecturas de software rígidas y monolíticas.</p>
+                        <div class="visual-element">
+                            <h4>De Monolito a Microservicios</h4>
+                           <div class="architecture-comparison">
+                                <div class="architecture-block">
+                                    <h4>Modelo Tradicional (Monolito)</h4>
+                                    <div class="monolith-diagram">
+                                        <p>Aplicación de Viajes</p>
+                                        <p class="subtitle">(Reservas, Pagos, Usuarios, todo en un bloque)</p>
+                                    </div>
+                                    <p class="explanation">Actualizar una parte (ej. Pagos) requiere desplegar toda la aplicación, lo que es lento y arriesgado.</p>
+                                </div>
+                                <div class="architecture-block">
+                                    <h4>Modelo Open Source (Microservicios)</h4>
+                                    <div class="microservices-diagram">
+                                        <div class="microservice-block" style="background-color: var(--color-verde-oscuro);">
+                                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                            <span>Reservas</span>
+                                        </div>
+                                        <div class="microservice-block" style="background-color: var(--color-dorado); color: var(--color-guinda);">
+                                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H4a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+                                            <span>Pagos</span>
+                                        </div>
+                                        <div class="microservice-block">
+                                             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                                            <span>Usuarios</span>
+                                        </div>
+                                        <div class="microservice-block">
+                                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 10-12 0v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
+                                            <span>Alertas</span>
+                                        </div>
+                                    </div>
+                                    <p class="explanation">Cada "pieza" es independiente. Se puede actualizar el servicio de Pagos sin afectar al de Reservas, permitiendo innovación constante.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <p>Según el blog de Amadeus (2021), el objetivo principal era "liberar a sus desarrolladores" de estas restricciones. La adopción de <strong>Red Hat OpenShift</strong>, una plataforma de contenedores, les permitió estandarizar el entorno y descomponer su gran aplicación en "microservicios". Como resultado, una nueva funcionalidad que antes tardaba meses, ahora puede estar disponible en semanas. El documento de Red Hat Services (2020) describe este proceso como "cerrar la brecha" entre el conocimiento actual y la tecnología necesaria, lo que implica no solo software, sino también consultoría y capacitación, un pilar clave que garantiza que la transición sea exitosa y estable.</p>
+                    </div>
+
+                    <div class="report-section">
+                        <h3>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 16 16"><path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>
+                            b) Políticas y Legalidad del Código Abierto
+                        </h3>
+                        
+                        <h4>Implicaciones Legales y Políticas</h4>
+                        <p>Adoptar el código abierto es una decisión que va más allá de lo técnico, implicando un análisis legal cuidadoso. La principal implicación es la responsabilidad: al usar software Open Source, la empresa se hace responsable de su correcta implementación, seguridad y cumplimiento de licencias. No hay un único proveedor a quien reclamar si algo falla. Esta autonomía requiere que la organización tenga o contrate el conocimiento técnico para gestionar la plataforma.</p>
+                        
+                        <h4>Análisis de Licencias</h4>
+                        <p>No todo el "software libre" es igual, y sus diferencias radican en las licencias bajo las cuales se distribuye.</p>
+                        <div class="visual-element">
+                             <h4>Tipos de Licencias Open Source</h4>
+                             <div class="chart-container">
+                                 <canvas id="licenseChart"></canvas>
+                             </div>
+                             <p style="font-size: 0.9rem; text-align:center; color: var(--color-texto-secundario);">Las licencias "Copyleft" exigen que los trabajos derivados también sean libres, mientras que las "Permisivas" ofrecen mayor libertad para uso comercial.</p>
+                        </div>
+                        <p>Las <strong>licencias permisivas</strong> (como MIT y Apache) permiten tomar el código e integrarlo en productos comerciales sin obligación de compartir las modificaciones. Por otro lado, las <strong>licencias "copyleft"</strong> (como la GPL) obligan a que cualquier software derivado que se distribuya también sea de código abierto. Para una empresa, esto es vital: si se desarrolla una funcionalidad única sobre un software GPL, podrían estar legalmente obligados a publicar su propio código.</p>
+
+                        <h4>El Modelo de Negocio del Soporte</h4>
+                        <p>Aquí entra el valor de empresas como Red Hat. Como explican en su web de servicios (Red Hat, Inc., 2021), su modelo de negocio consiste en tomar miles de proyectos Open Source, validarlos, empaquetarlos y ofrecerlos a las empresas con un soporte comercial y garantía legal. Pagan a sus ingenieros para que contribuyan a estos proyectos, asegurando su mantenimiento y seguridad. De este modo, Red Hat vende la tranquilidad: una empresa como Amadeus puede usar el poder del código abierto sin tener que gestionar la complejidad legal y de seguridad por sí misma.</p>
+                    </div>
+
+                    <div class="report-section">
+                        <h3>
+                             <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 16 16"><path d="M14 0a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2h12zM2 1a1 1 0 0 0-1 1v1h14V2a1 1 0 0 0-1-1H2zM2 15a1 1 0 0 0 1-1V4h12v10a1 1 0 0 0 1 1H3zM4 5.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5zm0 2a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5zm0 2a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1h-4a.5.5 0 0 1-.5-.5z"/></svg>
+                            c) Comercialización y Venta de Servicios
+                        </h3>
+                        <p>El software de código abierto revoluciona la forma en que una agencia de viajes puede comercializar y vender sus productos. La agilidad es la principal ventaja, como se menciona en el análisis de OpenExpo Europe (Parada, 2020). Una plataforma Open Source permite a la agencia controlar todo el ciclo de vida del cliente.</p>
+                        <div class="visual-element">
+                            <h4>Flujo de Venta Optimizado con Open Source</h4>
+                            <div class="flowchart">
+                                <div class="flow-step">Captación (Blog)</div>
+                                <div class="flow-arrow">&rarr;</div>
+                                <div class="flow-step">Gestión (CRM)</div>
+                                <div class="flow-arrow">&rarr;</div>
+                                <div class="flow-step">Venta (E-commerce)</div>
+                                <div class="flow-arrow">&rarr;</div>
+                                <div class="flow-step">Fidelización</div>
+                            </div>
+                        </div>
+                        <p>Este flujo integrado es posible gracias al Open Source. Primero, se utiliza un blog para atraer clientes con contenido de valor (<strong>Captación</strong>). Luego, los datos se capturan en un CRM, donde se analiza su comportamiento (<strong>Gestión</strong>). Con esta información, se envían ofertas personalizadas que dirigen al cliente a una plataforma de E-commerce para la compra (<strong>Venta</strong>). Finalmente, el mismo CRM se utiliza para gestionar programas de lealtad, cerrando el ciclo (<strong>Fidelización</strong>). El manual de SENATUR (2015) destaca la importancia de crear "productos turísticos integrados", es decir, paquetes que combinen múltiples servicios. El código abierto es la "mancuerna" perfecta para esta estrategia, ya que permite a una agencia construir y modificar su plataforma para experimentar con la venta de paquetes dinámicos (vuelo + hotel + tour) en tiempo real, optimizando su oferta comercial de una forma que sería mucho más costosa con sistemas propietarios.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <h3 style="text-align: center; font-size: 2.2rem; margin-top: 0;">Análisis de la Colaboración: Ventajas y Desventajas</h3>
+                     <div class="visual-grid" style="margin-top: 30px;">
+                        <div class="card" style="margin-bottom: 0;">
+                            <div class="card-header" style="background-color: var(--color-verde-oscuro);">
+                                <h3 style="font-size: 1.5rem; color: white;">Ventajas de la Alianza</h3>
+                            </div>
+                            <div class="card-body" style="font-size: 1rem;">
+                                <ul>
+                                    <li><strong>Aceleración de la Innovación:</strong> Amadeus accede a un ecosistema de innovación global, permitiéndole lanzar productos más rápido.</li>
+                                    <li><strong>Reducción de Costos:</strong> Se eliminan los altos costos de licenciamiento del software propietario, liberando capital.</li>
+                                    <li><strong>Flexibilidad y Control:</strong> Amadeus obtiene control total sobre su infraestructura tecnológica, pudiendo adaptarla a sus necesidades.</li>
+                                    <li><strong>Seguridad y Estabilidad:</strong> Red Hat proporciona un nivel de seguridad y soporte de clase mundial, mitigando los riesgos del Open Source.</li>
+                                </ul>
+                            </div>
+                        </div>
+                         <div class="card" style="margin-bottom: 0;">
+                            <div class="card-header" style="background-color: var(--color-guinda);">
+                                <h3 style="font-size: 1.5rem; color: white;">Desventajas y Desafíos</h3>
+                            </div>
+                            <div class="card-body" style="font-size: 1rem;">
+                                <ul>
+                                    <li><strong>Complejidad Cultural:</strong> Requiere un cambio de mentalidad en los equipos, acostumbrados a un modelo de desarrollo más tradicional.</li>
+                                    <li><strong>Inversión en Talento:</strong> Se necesita invertir en la capacitación de los ingenieros o contratar nuevo personal con experiencia en tecnologías Open Source.</li>
+                                    <li><strong>Dependencia del Socio:</strong> Aunque se gana flexibilidad, se crea una nueva dependencia estratégica del soporte y la hoja de ruta de Red Hat.</li>
+                                     <li><strong>Costos de Migración:</strong> El proceso de migrar sistemas legados a una nueva plataforma es complejo, costoso y arriesgado.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+             <div class="card">
+                <div class="card-body">
+                    <div class="report-section">
+                        <h3>Conclusión</h3>
+                        <p>El análisis del caso Amadeus-Red Hat demuestra de manera contundente los beneficios de una colaboración estratégica con un experto en Open Source. Para Amadeus, la alianza significó una modernización acelerada que se traduce en <strong>beneficios directos para sus clientes</strong> (agencias de viajes), quienes ahora reciben productos y actualizaciones de forma más rápida y frecuente. A su vez, esto genera un aumento en las <strong>utilidades financieras</strong> de Amadeus, no solo por la reducción de costos a largo plazo al abandonar licencias propietarias, sino por la capacidad de generar nuevos flujos de ingreso gracias a su renovada agilidad para competir. El Open Source, cuando se implementa con un socio estratégico como Red Hat que garantiza la seguridad y el soporte, deja de ser un riesgo para convertirse en una poderosa ventaja competitiva, validando el propósito de este foro: comprender que esta "excelente mancuerna" es clave para el crecimiento sostenible en la era digital.</p>
+                        <div class="visual-element">
+                             <div class="conclusion-visual">
+                                <div class="benefit-card">
+                                    <p>Reducción de Costos (Sin Licencias)</p>
+                                </div>
+                                <div class="operator">+</div>
+                                <div class="benefit-card">
+                                    <p>Nuevos Ingresos (Por Agilidad)</p>
+                                </div>
+                                <div class="operator">=</div>
+                                <div class="benefit-card" style="border-color: var(--color-verde-oscuro);">
+                                    <p><strong>Aumento de Utilidades</strong></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                     <h3 style="text-align: center; font-size: 2.2rem; margin-top: 0;">Referencias</h3>
+                    <ul class="references-list">
+                        <li>Amadeus. (2021). <em>Código abierto</em> [Blog]. Recuperado de <a href="https://amadeus.com/es/tema/codigo-abierto" target="_blank">https://amadeus.com/es/tema/codigo-abierto</a></li>
+                        <li>Parada, M. (2020). <em>Herramientas Open Source en la Gestión Turística</em>. OpenExpo Europe. Recuperado de <a href="https://openexpoeurope.com/es/herramientas-open-source-la-gestion-turistica/" target="_blank">https://openexpoeurope.com/es/herramientas-open-source-la-gestion-turistica/</a></li>
+                        <li>Red Hat, Inc. (2021). <em>Convierta su inversión en resultados que puedan medirse. Soporte y asistencia</em>. Recuperado de <a href="https://www.redhat.com/es/services" target="_blank">https://www.redhat.com/es/services</a></li>
+                        <li>Red Hat Services. (2020). <em>Close the gap between what you know and what you need</em> [E-book]. Red Hat.</li>
+                        <li>Servicio Nacional de Turismo (SERNATUR). (2015). <em>Manual paso a paso para el diseño de Productos Turísticos Integrados</em> [Manual]. Recuperado de <a href="https://asesoresenturismoperu.files.wordpress.com/2016/08/244-manual-productos-turc3adsticos-chile.pdf" target="_blank">https://asesoresenturismoperu.files.wordpress.com/2016/08/244-manual-productos-turc3adsticos-chile.pdf</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container" style="padding: 20px;">
+            <h2>Azteca Tours</h2>
+            <p>Otro modo de ser humano y libre. Otro modo de viajar.</p>
+            <p>&copy; 2025 Azteca Tours. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const ctx = document.getElementById('licenseChart');
+            if(ctx) {
+                new Chart(ctx.getContext('2d'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Licencias Permisivas (Ej. MIT, Apache)', 'Licencias Copyleft (Ej. GPL)'],
+                        datasets: [{
+                            data: [55, 45],
+                            backgroundColor: [
+                                'rgba(188, 149, 92, 0.8)', // Dorado
+                                'rgba(159, 34, 65, 0.8)', // Guinda
+                            ],
+                            borderColor: '#FFFFFF',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                            },
+                            title: {
+                                display: false
+                            }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+
